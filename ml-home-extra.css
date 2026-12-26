@@ -1,0 +1,60 @@
+.mlSec{margin:30px 0}.mlSec h2{margin:0 0 6px}.mlSec>p{margin:0 0 16px;color:var(--muted)}
+.mlSteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.mlStep{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.mlStep b.n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;align-items:center;justify-content:center;margin-bottom:10px}
+.mlStep h4{margin:0 0 6px}.mlStep p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.mlFaq details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.mlFaq summary{cursor:pointer;font-weight:700;color:var(--navy)}.mlFaq p{margin:10px 0 0;color:var(--muted);line-height:1.6;font-size:14px}
+
+/* ===== v15.2 chatbot desktop: mặc định góc phải dưới, kéo thoải mái ===== */
+@media(min-width:851px){
+  #aiFab{position:fixed;right:24px;bottom:24px;left:auto;top:auto;z-index:1200;cursor:grab;touch-action:none}
+  #mekongAI.aiChat{position:fixed;right:24px;bottom:96px;left:auto;top:auto;transform:none!important;width:380px;max-width:calc(100vw - 16px)}
+  #aiFab.dragging,#mekongAI .aiHead.dragging{cursor:grabbing!important}
+}
+
+/* ===== v15.4 thông báo xóa được / đếm ngược hợp đồng ===== */
+#dashboardNotifications>*{position:relative}
+.mlNotifDel{position:absolute;top:8px;right:8px;width:30px;height:30px;min-height:30px!important;border:0;border-radius:50%;background:#f2f4f7;color:#475467;font-size:16px;line-height:1;cursor:pointer;z-index:3;padding:0}
+.mlNotifDel:hover{background:#fee4e2;color:#b42318}
+.mlNotifBar{display:flex;justify-content:flex-end;margin:0 0 8px}
+.mlHoldNote{margin-top:8px;padding:8px 12px;border-radius:10px;background:#fffaeb;border:1px solid #fedf89;color:#b54708;font-size:13px}
+
+/* ===== v15.5 trang Quản lý: mỗi vai trò chỉ thấy phần của mình ===== */
+body.ml-role-owner #dashboardTripsCard,
+body.ml-role-owner #dashCardTrips,
+body.ml-role-owner #dashCardCapacity,
+body.ml-role-carrier #dashboardShipmentsCard{display:none!important}
+body:not(.ml-role-owner):not(.ml-role-carrier) #dashboardShipmentsCard,
+body:not(.ml-role-owner):not(.ml-role-carrier) #dashboardTripsCard{display:none!important}
+
+/* ===== v15.11 Quản lý: bỏ thẻ Đánh giá, các mục phụ nằm trong khung cuộn ===== */
+#dashboardReviewsCard{display:none!important}
+.ml-dash-scroll-head{margin:22px 2px 8px;font-size:14px;font-weight:800;color:#24594b;display:flex;align-items:baseline;gap:8px}
+.ml-dash-scroll-head small{font-size:11px;font-weight:500;color:#75877f}
+#dashboardSections{max-height:min(70vh,620px);overflow-y:auto;overflow-x:hidden;padding:10px 8px 2px 10px;border:1px solid #d8e9e0;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(245,250,247,.7));scrollbar-gutter:stable;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#9cc9b6 transparent}
+#dashboardSections::-webkit-scrollbar{width:8px}
+#dashboardSections::-webkit-scrollbar-thumb{background:#9cc9b6;border-radius:8px}
+#dashboardSections::-webkit-scrollbar-track{background:transparent}
+#dashboardSections > .card{margin:0 0 12px!important}
+#dashboardSections > .card:last-child{margin-bottom:8px!important}
+#dashboard .ml-compact-section > .resultHead{display:flex;align-items:center;gap:12px}
+#dashboard .ml-compact-section > .resultHead > div:first-child{flex:1 1 auto;min-width:0}
+#dashboard .ml-compact-section > .resultHead > button,#dashboard .ml-compact-section > .resultHead > div:not(:first-child){flex:0 0 auto}
+#dashboard .ml-compact-section.ml-collapsed > .resultHead p{display:none}
+@media(max-width:760px){#dashboardSections{max-height:62vh;padding:8px 4px 2px 6px}}
+
+/* ===== v15.10 thẻ thống kê Quản lý: lấp đầy hàng, đúng số ô theo vai trò ===== */
+#dashboard .dashboardCards{grid-template-columns:repeat(5,minmax(0,1fr))}
+body.ml-role-owner #dashboard .dashboardCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#dashboard .dashboardCards .dash{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:118px;padding:16px 18px;position:relative;overflow:hidden}
+#dashboard .dashboardCards .dash>span:first-child{font-size:13px;font-weight:600;color:#475467}
+#dashboard .dashboardCards .dash strong{font-size:30px;line-height:1.1}
+#dashboard .dashboardCards .dash .small{font-size:12px;color:#667085}
+body.ml-role-owner #dashboard .dashboardCards .dash{min-height:132px}
+body.ml-role-owner #dashboard .dashboardCards .dash strong{font-size:34px}
+#dashboard .dashboardCards .dash::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#2f855a;opacity:.85}
+#dashboard .dashboardCards #dashCardDone::after{background:#0e7490}
+#dashboard .dashboardCards #dashCardWeight::after{background:#b7791f}
+@media(max-width:900px){body.ml-role-owner #dashboard .dashboardCards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:520px){body.ml-role-owner #dashboard .dashboardCards{grid-template-columns:1fr!important}#dashboard .dashboardCards .dash{min-height:92px}}
